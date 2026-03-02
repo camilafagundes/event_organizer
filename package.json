@@ -1,0 +1,16 @@
+{
+  "name": "event-organizer",
+  "version": "1.0.0",
+  "description": "Organizador de Eventos - Backend Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

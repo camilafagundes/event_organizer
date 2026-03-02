@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Eventos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Organizador de Eventos</h1>
+            <nav>
+                <button id="btn-calendar" class="nav-btn active">Calendário</button>
+                <button id="btn-new-event" class="nav-btn">Novo Evento</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Seção do Calendário -->
+            <section id="calendar-section" class="section active">
+                <div class="calendar-header">
+                    <button id="prev-month">&lt;</button>
+                    <h2 id="current-month"></h2>
+                    <button id="next-month">&gt;</button>
+                </div>
+                <div id="calendar-grid" class="calendar-grid"></div>
+                <div class="events-list">
+                    <h3>Eventos do Dia</h3>
+                    <div id="daily-events"></div>
+                </div>
+            </section>
+
+            <!-- Seção de Novo Evento -->
+            <section id="new-event-section" class="section">
+                <h2>Criar Novo Evento</h2>
+                <form id="event-form">
+                    <div class="form-group">
+                        <label for="event-title">Título do Evento:</label>
+                        <input type="text" id="event-title" name="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-date">Data:</label>
+                        <input type="date" id="event-date" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-time">Horário:</label>
+                        <input type="time" id="event-time" name="time" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-location">Local:</label>
+                        <input type="text" id="event-location" name="location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-description">Descrição:</label>
+                        <textarea id="event-description" name="description" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-category">Categoria:</label>
+                        <select id="event-category" name="category">
+                            <option value="trabalho">Trabalho</option>
+                            <option value="pessoal">Pessoal</option>
+                            <option value="estudo">Estudo</option>
+                            <option value="lazer">Lazer</option>
+                            <option value="saude">Saúde</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit">Criar Evento</button>
+                        <button type="button" id="cancel-event">Cancelar</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para Editar Evento -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Editar Evento</h2>
+            <form id="edit-event-form">
+                <input type="hidden" id="edit-event-id">
+                
+                <div class="form-group">
+                    <label for="edit-event-title">Título do Evento:</label>
+                    <input type="text" id="edit-event-title" name="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-event-date">Data:</label>
+                    <input type="date" id="edit-event-date" name="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-event-time">Horário:</label>
+                    <input type="time" id="edit-event-time" name="time" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-event-location">Local:</label>
+                    <input type="text" id="edit-event-location" name="location">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-event-description">Descrição:</label>
+                    <textarea id="edit-event-description" name="description" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-event-category">Categoria:</label>
+                    <select id="edit-event-category" name="category">
+                        <option value="trabalho">Trabalho</option>
+                        <option value="pessoal">Pessoal</option>
+                        <option value="estudo">Estudo</option>
+                        <option value="lazer">Lazer</option>
+                        <option value="saude">Saúde</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit">Salvar Alterações</button>
+                    <button type="button" id="delete-event">Excluir Evento</button>
+                    <button type="button" class="cancel-edit">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3>Confirmar Exclusão</h3>
+            <p>Tem certeza que deseja excluir este evento?</p>
+            <div class="form-actions">
+                <button id="confirm-delete">Sim, Excluir</button>
+                <button id="cancel-delete">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
